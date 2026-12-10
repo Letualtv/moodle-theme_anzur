@@ -1,0 +1,72 @@
+// Content components used by the demo in the site home and the login page.
+
+// Box with the demo access details.
+.anzur-demo-access {
+    background-color: $anzur-cal;
+    border-radius: $border-radius-lg;
+    padding: $spacer * 1.5;
+    color: $anzur-texto;
+
+    h2,
+    h3 {
+        font-size: $h4-font-size * 1.1;
+        margin-bottom: $spacer * .75;
+    }
+
+    table {
+        width: 100%;
+        margin-bottom: $spacer * .75;
+        border: 0;
+    }
+
+    th,
+    td {
+        padding: ($spacer * .5) 0;
+        border: 0;
+        border-top: $border-width solid $anzur-linea;
+        vertical-align: top;
+    }
+
+    th {
+        padding-right: $spacer;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    code {
+        color: $anzur-rio;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+        font-size: $font-size-sm;
+        color: $anzur-gris;
+    }
+}
+
+// On the login page the box sits on the dark panel.
+.login-layout-left-content .anzur-demo-access {
+    background-color: rgba($anzur-cal, .06);
+    border: $border-width solid rgba($anzur-cal, .16);
+    color: $anzur-cal;
+
+    h2,
+    h3 {
+        color: $white;
+    }
+
+    th,
+    td {
+        border-top-color: rgba($anzur-cal, .16);
+    }
+
+    code {
+        color: $anzur-albero;
+    }
+
+    p:last-child {
+        color: rgba($anzur-cal, .75);
+    }
+}

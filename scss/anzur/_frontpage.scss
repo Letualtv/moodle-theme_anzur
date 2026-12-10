@@ -1,0 +1,375 @@
+// Site home.
+//
+// The site home is built from full-width bands: the content of the site home section (hero, steps,
+// stack) and the course cards rendered by theme_anzur\output\core\course_renderer. Each band
+// centres its content in .anzur-container.
+
+body.pagelayout-frontpage {
+    // The page title repeats the site name shown in the hero: keep it for screen readers only.
+    #page-header {
+        @include visually-hidden();
+    }
+
+    // Full-width bands: drop Boost's side padding, kept for the drawer toggles, while no drawer
+    // is open.
+    #page.drawers:not(.show-drawer-left):not(.show-drawer-right) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #page.drawers .main-inner {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    #page-content {
+        padding-bottom: 0;
+    }
+
+    #region-main > [role="main"] {
+        padding: 0;
+    }
+
+    // The site home section is a plain container for the bands.
+    .sitetopic {
+        .course-section {
+            margin: 0;
+        }
+
+        .section-item {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+        }
+
+        [data-for="sectioninfo"] {
+            margin: 0;
+        }
+    }
+
+    .sitetopic .summarytext,
+    .sitetopic .no-overflow {
+        overflow: visible;
+    }
+}
+
+.anzur-container {
+    max-width: $anzur-container-width;
+    margin: 0 auto;
+    padding: 0 ($spacer * 1.5);
+}
+
+.anzur-band {
+    padding: $anzur-section-spacing 0;
+
+    > .anzur-container > h2 {
+        margin-bottom: $spacer * 2;
+    }
+}
+
+.anzur-band-cal {
+    background-color: $anzur-cal;
+}
+
+.anzur-section-intro {
+    max-width: 40rem;
+    margin-bottom: $spacer * 2.5;
+    color: $anzur-gris;
+    font-size: $lead-font-size;
+}
+
+// Hero: dark band with the pitch on the left and the demo accounts on the right.
+.anzur-hero {
+    background-color: $anzur-tinta;
+    background-image: url("[[pix:theme|login_background]]");
+    background-size: cover;
+    background-position: center;
+    color: $anzur-cal;
+    padding: ($anzur-section-spacing * .9) 0;
+
+    .anzur-container {
+        display: grid;
+        gap: $spacer * 3;
+        align-items: center;
+
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 1.3fr 1fr;
+        }
+    }
+
+    .anzur-eyebrow {
+        color: $anzur-albero;
+    }
+
+    h2 {
+        color: $white;
+        @include font-size($h1-font-size * 1.1);
+        line-height: 1.1;
+        margin-bottom: $spacer * 1.25;
+    }
+
+    p {
+        line-height: 1.65;
+    }
+
+    .anzur-hero-note {
+        font-size: $font-size-sm;
+        color: rgba($anzur-cal, .75);
+    }
+
+    .anzur-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacer * .75;
+        margin-top: $spacer * 1.75;
+    }
+
+    .btn-outline-light {
+        --#{$prefix}btn-hover-color: #{$anzur-tinta};
+    }
+}
+
+// Numbered steps.
+.anzur-steps {
+    display: grid;
+    gap: $spacer * 1.5;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: anzur-step;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+
+    li {
+        list-style: none;
+        counter-increment: anzur-step;
+        background-color: $white;
+        border-radius: $border-radius-lg;
+        box-shadow: $anzur-shadow;
+        padding: $spacer * 1.5;
+
+        &::before {
+            content: counter(anzur-step);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            margin-bottom: $spacer;
+            border-radius: 50%;
+            background-color: $anzur-tinta;
+            color: $anzur-albero;
+            font-family: $anzur-font-serif;
+            font-weight: 700;
+        }
+    }
+
+    h3 {
+        font-size: $h4-font-size * 1.15;
+    }
+
+    p {
+        margin-bottom: 0;
+        color: $anzur-gris;
+    }
+}
+
+// Example of a question and its answer, drawn like the course tutor panel.
+.anzur-example {
+    margin-top: $spacer * 2;
+    background-color: $white;
+    border: $border-width solid $anzur-linea;
+    border-left: ($spacer * .375) solid $anzur-albero;
+    border-radius: $border-radius-lg;
+    padding: ($spacer * 1.5) ($spacer * 1.75);
+
+    .anzur-example-question {
+        font-family: $anzur-font-serif;
+        font-size: $h4-font-size * 1.2;
+        font-weight: 600;
+        color: $anzur-tinta;
+    }
+
+    ol {
+        margin-bottom: 0;
+        padding-left: $spacer * 1.25;
+    }
+
+    li + li {
+        margin-top: $spacer * .5;
+    }
+
+    .anzur-example-source {
+        font-weight: 600;
+        color: $anzur-rio;
+    }
+}
+
+// Grid of short facts: features, stack or services. Ends with the credits line.
+.anzur-stack {
+    display: grid;
+    gap: $spacer * 1.5;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    // Four items read better as two rows of two.
+    &:has(> li:nth-child(4):last-child) {
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    li {
+        list-style: none;
+        border-top: $anzur-nav-indicator solid $anzur-albero;
+        padding-top: $spacer;
+    }
+
+    h3 {
+        font-size: $h4-font-size * 1.15;
+    }
+
+    p {
+        margin-bottom: 0;
+        color: $anzur-gris;
+    }
+}
+
+.anzur-stack-spaced {
+    margin-top: $spacer * 3;
+}
+
+.anzur-credits {
+    margin: ($spacer * 3) 0 0;
+    padding-top: $spacer * 1.5;
+    border-top: $border-width solid $anzur-linea;
+    font-size: $font-size-sm;
+    color: $anzur-gris;
+}
+
+// Course list band, after the site home section.
+#frontpage-available-course-list {
+    padding: $anzur-section-spacing 0;
+    background-color: $anzur-cal;
+
+    > h2 {
+        max-width: $anzur-container-width;
+        margin: 0 auto ($spacer * 2);
+        padding: 0 ($spacer * 1.5);
+    }
+
+    .anzur-course-cards,
+    .anzur-course-cards-more {
+        max-width: $anzur-container-width;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 ($spacer * 1.5);
+    }
+}
+
+// Course cards.
+.anzur-course-cards {
+    display: grid;
+    gap: $spacer * 1.5;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.anzur-course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $anzur-shadow;
+    transition: box-shadow .2s ease-in-out, transform .2s ease-in-out;
+
+    &:hover,
+    &:focus-within {
+        box-shadow: $anzur-shadow-hover;
+        transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover,
+        &:focus-within {
+            transform: none;
+        }
+    }
+}
+
+.anzur-course-card-image {
+    aspect-ratio: 16 / 7;
+    background-size: cover;
+    background-position: center;
+}
+
+.anzur-course-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: ($spacer * 1.25) ($spacer * 1.5) ($spacer * 1.5);
+}
+
+.anzur-course-card-title {
+    font-size: $h4-font-size * 1.25;
+    line-height: 1.25;
+
+    a {
+        color: $anzur-tinta;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: none;
+        }
+
+        // The whole card is the link: show the focus ring around the card.
+        &:focus-visible::after {
+            border-radius: $border-radius-lg;
+            box-shadow: $input-focus-box-shadow;
+        }
+    }
+}
+
+.anzur-course-card-summary {
+    flex: 1;
+    color: $anzur-gris;
+    font-size: $font-size-sm;
+    line-height: 1.6;
+}
+
+.anzur-course-card-cta {
+    font-weight: 600;
+    color: $anzur-rio;
+
+    &::after {
+        content: " \2192";
+    }
+}
+
+.anzur-course-cards-more {
+    margin-top: $spacer * 2;
+}

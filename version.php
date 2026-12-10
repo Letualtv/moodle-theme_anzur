@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_anzur';
-$plugin->version = 2026121000;
+$plugin->version = 2026121001;
 $plugin->requires = 2026041000;
 $plugin->supported = [502, 503];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.1.0';
+$plugin->release = '0.2.0';
 $plugin->dependencies = [
     'theme_boost' => 2026041000,
 ];

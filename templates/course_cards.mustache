@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_anzur/course_cards
+
+    Grid of course cards for the site home.
+
+    Context variables required for this template:
+    * courses - Array of courses: id, fullname, viewurl, image, hasimage, summary, topics.
+    * hasmore - Whether there are more courses than the ones shown.
+    * moreurl - Link to the full course list.
+
+    Example context (json):
+    {
+        "courses": [
+            {
+                "id": 2,
+                "fullname": "Auxiliar Administrativo del Estado",
+                "viewurl": "https://example.com/course/view.php?id=2",
+                "image": "https://example.com/pluginfile.php/1/course/overviewfiles/cover.svg",
+                "hasimage": true,
+                "summary": "Constitución, Cortes Generales y procedimiento administrativo.",
+                "topics": 4
+            }
+        ],
+        "hasmore": false,
+        "moreurl": ""
+    }
+}}
+<div class="anzur-course-cards">
+    {{#courses}}
+        <article class="anzur-course-card" data-courseid="{{id}}">
+            <div class="anzur-course-card-image{{^hasimage}} is-generated{{/hasimage}}" style='background-image: url("{{{image}}}");'></div>
+            <div class="anzur-course-card-body">
+                <span class="anzur-eyebrow">{{#str}} coursecardtopics, theme_anzur, {{topics}} {{/str}}</span>
+                <h3 class="anzur-course-card-title">
+                    <a href="{{viewurl}}" class="stretched-link">{{{fullname}}}</a>
+                </h3>
+                {{#summary}}
+                    <p class="anzur-course-card-summary">{{summary}}</p>
+                {{/summary}}
+                <span class="anzur-course-card-cta" aria-hidden="true">{{#str}} coursecardenter, theme_anzur {{/str}}</span>
+            </div>
+        </article>
+    {{/courses}}
+</div>
+{{#hasmore}}
+    <p class="anzur-course-cards-more">
+        <a href="{{moreurl}}">{{#str}} fulllistofcourses {{/str}}</a>
+    </p>
+{{/hasmore}}

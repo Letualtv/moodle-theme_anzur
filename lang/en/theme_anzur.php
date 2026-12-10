@@ -26,8 +26,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['brandcolor'] = 'Brand colour';
 $string['brandcolor_desc'] = 'Main colour of the site. Leave empty to use the theme colour.';
-$string['choosereadme'] = 'Anzur is a light child theme of Boost with a calm palette and clear typography for course content.';
+$string['choosereadme'] = 'Anzur is a child theme of Boost with its own logo, palette and type scale, and a site home with course cards.';
 $string['configtitle'] = 'Anzur';
+$string['coursecardenter'] = 'Enter the course';
+$string['coursecardtopics'] = '{$a} topics';
 $string['pluginname'] = 'Anzur';
 $string['privacy:metadata'] = 'The Anzur theme does not store any personal data.';
 $string['rawscss'] = 'Raw SCSS';

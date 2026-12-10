@@ -1,0 +1,54 @@
+// Base: type hierarchy, small utilities and the shared surfaces.
+
+// Headings up to h3 use the serif; h4 and below stay in Inter, because Moodle uses them for
+// interface labels (block titles, form sections) where a serif would look out of place.
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+    font-family: $font-family-sans-serif;
+}
+
+// Small uppercase label above a title.
+.anzur-eyebrow {
+    display: block;
+    margin-bottom: $spacer * .5;
+    font-family: $font-family-sans-serif;
+    font-size: $anzur-eyebrow-size;
+    font-weight: 600;
+    letter-spacing: $anzur-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $anzur-olivo;
+}
+
+// Cards: a soft shadow instead of a hard border.
+.card,
+.dashboard-card {
+    border-color: $anzur-linea;
+    border-radius: $border-radius-lg;
+}
+
+.dashboard-card {
+    box-shadow: $anzur-shadow;
+    transition: box-shadow .2s ease-in-out;
+
+    &:hover,
+    &:focus-within {
+        box-shadow: $anzur-shadow-hover;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card {
+        transition: none;
+    }
+}
+
+// Pages and book chapters are read for long periods: limit the line length and open up the lines.
+.path-mod-page #region-main .generalbox,
+.path-mod-book .book_content {
+    max-width: $anzur-reading-width;
+    line-height: $anzur-reading-line-height;
+}
