@@ -19,7 +19,7 @@ Status: beta.
 ## Requirements
 
 - Moodle 5.2 or 5.3.
-- PHP 8.3.
+- PHP 8.3 or 8.4.
 
 ## Installation
 
@@ -31,8 +31,8 @@ Status: beta.
 
 - Coding style: Moodle coding style, checked with moodle-cs.
 - Tests: `vendor/bin/phpunit --testsuite theme_anzur_testsuite`
-- CI: GitHub Actions with moodle-plugin-ci on Moodle 5.2 (MariaDB 10.11 and PostgreSQL) and
-  Moodle 5.3.
+- CI: GitHub Actions with moodle-plugin-ci on Moodle 5.2 (PHP 8.3 with MariaDB 10.11, PHP 8.4
+  with PostgreSQL 16) and Moodle 5.3.
 
 ## Licence
 
