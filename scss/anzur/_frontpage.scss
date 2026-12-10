@@ -120,16 +120,17 @@ body.pagelayout-frontpage {
         color: rgba($anzur-cal, .75);
     }
 
-    .anzur-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: $spacer * .75;
-        margin-top: $spacer * 1.75;
-    }
-
     .btn-outline-light {
         --#{$prefix}btn-hover-color: #{$anzur-tinta};
     }
+}
+
+// Row of buttons.
+.anzur-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer * .75;
+    margin-top: $spacer * 1.75;
 }
 
 // Numbered steps.
