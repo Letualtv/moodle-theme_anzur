@@ -1,0 +1,25 @@
+// Anzur theme variables.
+//
+// Loaded before Boost's preset. Every value uses !default so that the brand colour and the raw
+// initial SCSS from the theme settings, which are prepended to this file, take precedence.
+
+// Palette: a deep olive green from the Subbetica countryside and a warm sand accent.
+// Contrast on white: primary 7.5:1 and ink 14.7:1, so both work for text. The accent is 3:1:
+// use it for borders and decoration only, never for text.
+$primary: #2f5d50 !default;
+$anzur-accent: #c9853a !default;
+$anzur-ink: #1f2a2e !default;
+$anzur-paper: #f7f5f0 !default;
+
+$body-color: $anzur-ink !default;
+$headings-color: $anzur-ink !default;
+$headings-font-weight: 600 !default;
+
+$border-radius: .5rem !default;
+$border-radius-lg: .75rem !default;
+
+// Theme tokens used in post.scss.
+$anzur-rule-width: 3px !default;
+$anzur-accent-width: 6px !default;
+$anzur-reading-width: 48rem !default;
+$anzur-reading-line-height: 1.65 !default;
