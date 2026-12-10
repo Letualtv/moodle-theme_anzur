@@ -1,0 +1,29 @@
+// Login page. The left panel shows pix/login_background.svg, which replaces Boost's photo through
+// the theme image cascade. Boost's extra SCSS still adds the photo's "AI generated" caption for
+// its default image, after this file, so the doubled class wins without !important.
+
+body.pagelayout-login #page .login-layout-left.login-layout-left::after {
+    content: none;
+}
+
+// The demo access details sit on the dark panel: no box, just text in the panel colour.
+.login-layout-left-content {
+    background-color: transparent;
+    text-align: left;
+    color: $anzur-cal;
+}
+
+.login-container {
+    .login-logo {
+        margin-bottom: $spacer * 2;
+
+        img {
+            max-height: 64px;
+        }
+    }
+
+    // The username field keeps its natural width in Boost; make it as wide as the password.
+    .login-form-username .form-control {
+        width: 100%;
+    }
+}

@@ -24,6 +24,7 @@ namespace theme_anzur;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversFunction('theme_anzur_get_main_scss_content')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_anzur_get_scss_partials')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('theme_anzur_get_pre_scss')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('theme_anzur_get_extra_scss')]
 final class lib_test extends \advanced_testcase {
@@ -68,7 +69,7 @@ final class lib_test extends \advanced_testcase {
     public function test_main_scss_order(): void {
         $scss = theme_anzur_get_main_scss_content(\theme_config::load('anzur'));
 
-        $variables = strpos($scss, '$anzur-accent');
+        $variables = strpos($scss, '$anzur-albero');
         $boost = strpos($scss, '@import "design-system"');
         $rules = strpos($scss, '.anzur-hero');
         $this->assertNotFalse($variables);
@@ -76,6 +77,17 @@ final class lib_test extends \advanced_testcase {
         $this->assertNotFalse($rules);
         $this->assertLessThan($boost, $variables);
         $this->assertLessThan($rules, $boost);
+    }
+
+    /**
+     * Every partial listed by the theme exists.
+     */
+    public function test_partials_exist(): void {
+        global $CFG;
+
+        foreach (theme_anzur_get_scss_partials() as $partial) {
+            $this->assertFileExists($CFG->dirroot . '/theme/anzur/scss/anzur/_' . $partial . '.scss');
+        }
     }
 
     /**
@@ -90,5 +102,7 @@ final class lib_test extends \advanced_testcase {
 
         $this->assertIsString($css);
         $this->assertStringContainsString('.anzur-hero', $css);
+        $this->assertStringContainsString('.anzur-course-card', $css);
+        $this->assertStringContainsString('font-family: "Source Serif 4"', $css);
     }
 }

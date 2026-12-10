@@ -1,0 +1,24 @@
+// Top bar: white, with a hairline underneath and the active item marked in albero.
+
+.navbar.fixed-top {
+    border-bottom: $border-width solid $anzur-linea;
+    box-shadow: none;
+
+    .navbar-brand .logo {
+        max-height: $anzur-logo-height;
+    }
+}
+
+.primary-navigation .navigation .nav-link {
+    color: $anzur-texto;
+
+    &.active,
+    &.active:hover,
+    &.active:focus {
+        background-color: transparent;
+        border-bottom-color: $anzur-albero;
+        border-bottom-width: $anzur-nav-indicator;
+        color: $anzur-tinta;
+        font-weight: 600;
+    }
+}

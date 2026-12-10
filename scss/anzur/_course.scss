@@ -1,0 +1,18 @@
+// Course page: lighter sections and the section titles in the serif.
+
+.course-content {
+    .course-section {
+        border-color: $anzur-linea;
+        border-radius: $border-radius-lg;
+    }
+
+    .sectionname {
+        font-family: $anzur-font-serif;
+        color: $anzur-tinta;
+    }
+}
+
+// Course index in the left drawer: the current section in the brand colour.
+.courseindex .courseindex-item.pageitem {
+    background-color: $anzur-tinta;
+}

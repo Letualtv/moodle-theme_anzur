@@ -3,23 +3,59 @@
 // Loaded before Boost's preset. Every value uses !default so that the brand colour and the raw
 // initial SCSS from the theme settings, which are prepended to this file, take precedence.
 
-// Palette: a deep olive green from the Subbetica countryside and a warm sand accent.
-// Contrast on white: primary 7.5:1 and ink 14.7:1, so both work for text. The accent is 3:1:
-// use it for borders and decoration only, never for text.
-$primary: #2f5d50 !default;
-$anzur-accent: #c9853a !default;
-$anzur-ink: #1f2a2e !default;
-$anzur-paper: #f7f5f0 !default;
+// Palette, named after Lucena: the Anzur river, the Subbetica olive groves, the albero sand of
+// the bullring and the lime wash on the walls. Contrast on white, for text: tinta 13.9:1,
+// rio 7.3:1, olivo 5.5:1, gris 5.7:1. Albero is 2.8:1 on white: borders and decoration only, or
+// text on tinta (5.0:1).
+$anzur-tinta: #13303b !default;
+$anzur-rio: #1d5e6e !default;
+$anzur-olivo: #5e7031 !default;
+$anzur-albero: #c8922e !default;
+$anzur-cal: #f7f4ee !default;
+$anzur-texto: #1e2a30 !default;
+$anzur-gris: #5b6870 !default;
+$anzur-linea: #e3ded3 !default;
 
-$body-color: $anzur-ink !default;
-$headings-color: $anzur-ink !default;
+// Bootstrap and Boost colours.
+$primary: $anzur-rio !default;
+$success: $anzur-olivo !default;
+$body-color: $anzur-texto !default;
+$headings-color: $anzur-tinta !default;
+$text-muted: $anzur-gris !default;
+$code-color: $anzur-rio !default;
+$dropdown-link-hover-bg: $primary;
+
+// Typography. Source Serif 4 for headings, Inter for everything else; both are served from the
+// theme's fonts folder (SIL Open Font License, see fonts/). Scale ratio 1.25.
+$anzur-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif !default;
+$font-family-sans-serif: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$headings-font-family: $anzur-font-serif !default;
 $headings-font-weight: 600 !default;
+$headings-line-height: 1.2 !default;
+$h1-font-size: 2.5rem !default;
+$h2-font-size: 2rem !default;
+$h3-font-size: 1.5rem !default;
+$h4-font-size: 1.125rem !default;
+$h5-font-size: 1rem !default;
+$h6-font-size: .875rem !default;
+$lead-font-size: 1.25rem !default;
+$lead-font-weight: 400 !default;
 
+// Shape and depth.
 $border-radius: .5rem !default;
-$border-radius-lg: .75rem !default;
+$border-radius-lg: .875rem !default;
+$anzur-shadow: 0 1px 2px rgba($anzur-tinta, .06), 0 4px 16px rgba($anzur-tinta, .06) !default;
+$anzur-shadow-hover: 0 2px 4px rgba($anzur-tinta, .08), 0 12px 28px rgba($anzur-tinta, .1) !default;
 
-// Theme tokens used in post.scss.
-$anzur-rule-width: 3px !default;
-$anzur-accent-width: 6px !default;
+// Login page: the left panel uses the dark brand colour instead of Boost's background photo.
+$login-layout-left-bg: $anzur-tinta !default;
+
+// Theme tokens used in the partials under scss/anzur.
+$anzur-nav-indicator: 3px !default;
+$anzur-logo-height: 36px !default;
+$anzur-container-width: 72rem !default;
+$anzur-section-spacing: 4.5rem !default;
+$anzur-eyebrow-size: .75rem !default;
+$anzur-eyebrow-tracking: .14em !default;
 $anzur-reading-width: 48rem !default;
 $anzur-reading-line-height: 1.65 !default;

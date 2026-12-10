@@ -23,7 +23,16 @@
  */
 
 /**
- * Returns the main SCSS: the theme variables, Boost's default preset and the theme rules.
+ * Returns the partials under scss/anzur, in the order they are added to the stylesheet.
+ *
+ * @return string[] File names without the leading underscore and the extension.
+ */
+function theme_anzur_get_scss_partials(): array {
+    return ['fonts', 'base', 'navbar', 'login', 'course', 'frontpage', 'components'];
+}
+
+/**
+ * Returns the main SCSS: the theme variables, Boost's default preset and the theme partials.
  *
  * The variables in scss/pre.scss use !default, so the brand colour set in the theme settings,
  * which is prepended by {@see theme_anzur_get_pre_scss()}, takes precedence.
@@ -34,9 +43,12 @@
 function theme_anzur_get_main_scss_content(theme_config $theme): string {
     global $CFG;
 
-    return file_get_contents(__DIR__ . '/scss/pre.scss') . "\n"
-        . file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss') . "\n"
-        . file_get_contents(__DIR__ . '/scss/post.scss');
+    $scss = file_get_contents(__DIR__ . '/scss/pre.scss') . "\n"
+        . file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss') . "\n";
+    foreach (theme_anzur_get_scss_partials() as $partial) {
+        $scss .= file_get_contents(__DIR__ . '/scss/anzur/_' . $partial . '.scss') . "\n";
+    }
+    return $scss;
 }
 
 /**
